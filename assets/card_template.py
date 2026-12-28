@@ -10,6 +10,13 @@ art=그림 파일 경로(또는 PIL 이미지)를 넣으면 코드 크랑이 대
 가로 그림(힉스필드 생성, 16:9 권장)을 넣고 크랑이 한마디는 그림 위 말풍선으로 올린다.
     article_card(..., krangi_says="...", art="art/02.png")
     cover_card("11월 13일 (금)", [...], art="art/01.png")
+
+질문형 표지(2026-12-28 주간 리포트 개선안 승인): question·answer 를 넣으면
+고정 제목 "아침 경제 브리핑" 대신 그날의 질문(캡션 첫 줄과 같은 문장)을 크게,
+그 아래 숫자 답 한 줄을 노란 띠로 넣는다. expr 로 크랑이 표정을 바꾼다.
+    cover_card("12월 29일 (화)", [...], question="전셋값, 이제 좀 덜 오르나요?",
+               answer="서울 전셋값 상승률 0.06%→0.03%, 반으로", expr="surprised",
+               krangi_says="넘겨 보면 내 지갑 얘기까지 있어요!")
 """
 import os
 import sys
@@ -116,6 +123,13 @@ def paste_art(img, art, box, says=None):
         bubble(img, (bx0, by0, bx0 + tw, by0 + th), says, bf, (bx0 + tw + 30, by0 + th + 45))
 
 
+def _no_emoji(t):
+    """글꼴에 없는 이모지(🏠 등)는 네모로 깨지므로 지운다. 화살표(→)는 남긴다."""
+    out = "".join(ch for ch in t if not (ord(ch) >= 0x1F000 or 0x2600 <= ord(ch) <= 0x27BF
+                                          or ord(ch) in (0xFE0F, 0x200D)))
+    return " ".join(out.split())
+
+
 def header(d, right_text):
     d.rectangle([0, 0, W, 110], fill=NAVY)
     d.text((60, 55), "크랑이뉴스", font=f(44), fill=GOLD, anchor="lm")
@@ -134,21 +148,47 @@ def _life_band(d, band_y, band_h, life_lines, lf):
     draw_lines(d, life_lines, lf, 95, band_y + 76, INK, gap=1.4)
 
 
-def cover_card(date_label, headlines, krangi_says="오늘 아침 주머니 사정, 크랑이가 챙겨왔어요!", art=None):
+def cover_card(date_label, headlines, krangi_says=None, art=None,
+               question=None, answer=None, expr="happy"):
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
     header(d, date_label)
-    d.text((60, 175), "아침 경제 브리핑", font=f(76), fill=INK)
-    d.text((62, 285), "오늘 꼭 알아야 할 뉴스 5", font=f(40, False), fill=GOLD_DARK)
+    if question:
+        question = _no_emoji(question)
+        answer = _no_emoji(answer) if answer else answer
+        if krangi_says is None:
+            krangi_says = "넘겨 보면 내 지갑 얘기까지 있어요!"
+        d.text((62, 150), "아침 경제 브리핑 · 오늘의 질문", font=f(32, False), fill=GOLD_DARK)
+        qf = f(68)
+        y = draw_lines(d, wrap(d, question, qf, W - 120)[:2], qf, 60, 200, INK, gap=1.28)
+        if answer:
+            af = f(38)
+            alines = wrap(d, answer, af, W - 190)[:2]
+            ah = 44 + len(alines) * 54
+            d.rounded_rectangle([60, y + 14, W - 60, y + 14 + ah], radius=26, fill=LIFE_BG)
+            draw_lines(d, alines, af, 95, y + 34, INK, gap=1.42)
+            y += 14 + ah
+        y += 34
+        nf, step, gap_after = f(33), 70, 22
+        kr_size = 280
+        max_lines = 1  # 질문형 표지는 공간이 좁아 제목 한 줄(25자 이내)
+    else:
+        if krangi_says is None:
+            krangi_says = "오늘 아침 주머니 사정, 크랑이가 챙겨왔어요!"
+        d.text((60, 175), "아침 경제 브리핑", font=f(76), fill=INK)
+        d.text((62, 285), "오늘 꼭 알아야 할 뉴스 5", font=f(40, False), fill=GOLD_DARK)
+        y = 380
+        nf, step, gap_after = f(36), 80, 28
+        kr_size = 330
+        max_lines = 2
 
-    y = 380
-    nf = f(36)
     for i, h in enumerate(headlines[:5], 1):
-        d.ellipse([60, y, 116, y + 56], fill=GOLD)
-        d.text((88, y + 28), str(i), font=f(32), fill=INK, anchor="mm")
-        lines = wrap(d, h, nf, W - 200)[:2]
+        r = int(nf.size * 0.78)
+        d.ellipse([60, y, 60 + 2 * r, y + 2 * r], fill=GOLD)
+        d.text((60 + r, y + r), str(i), font=f(int(nf.size * 0.88)), fill=INK, anchor="mm")
+        lines = wrap(d, h, nf, W - 200)[:max_lines]
         y2 = draw_lines(d, lines, nf, 140, y + 2, INK, gap=1.3)
-        y = max(y + 80, y2 + 28)
+        y = max(y + step, y2 + gap_after)
 
     art = _load_art(art)
     if art is not None:
@@ -156,10 +196,11 @@ def cover_card(date_label, headlines, krangi_says="오늘 아침 주머니 사�
         footer(d)
         return img
 
-    k = render_krangi(330, "happy")
+    k = render_krangi(kr_size, expr)
     kx, ky = W - k.width - 40, H - k.height - 80
     img.paste(k, (kx, ky), k)
-    bubble(img, (60, ky + 40, kx + 10, ky + 210), krangi_says, f(34), (kx + 40, ky + 250))
+    bh = 170 if kr_size >= 330 else 150
+    bubble(img, (60, ky + 40, kx + 10, ky + 40 + bh), krangi_says, f(34), (kx + 40, ky + 40 + bh + 40))
     footer(d)
     return img
 
