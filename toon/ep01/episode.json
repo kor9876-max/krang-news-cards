@@ -1,0 +1,44 @@
+{"title": "해외여행도 안 가는데 환율이 왜 내 지갑을 털어?", "cuts": [
+  {"handle": true, "items": [
+    {"type": "pill", "x": 540, "y": 101, "w": 240, "s": "크랑이툰 1화", "size": 32, "color": "yellow"},
+    {"type": "text", "x": 540, "y": 205, "s": "해외여행도 안 가는데", "size": 62, "weight": "Bold", "color": "ink"},
+    {"type": "text", "x": 540, "y": 312, "s": "환율이 왜 내 지갑을", "size": 96, "weight": "Black", "color": "ink"},
+    {"type": "text", "x": 540, "y": 432, "s": "털어?", "size": 120, "weight": "Black", "color": "red"}]},
+  {"handle": true, "items": [
+    {"type": "caption", "s": "월요일 아침, 단골 카페"},
+    {"type": "bubble", "box": [60, 150, 860, 365], "tail": [420, 450, 470], "lines": ["라떼가…", "*500원 올랐어?!"], "size": 72}]},
+  {"handle": true, "items": [
+    {"type": "bubble", "box": [50, 60, 760, 290], "tail": [290, 315, 385], "lines": ["원두를 달러로 사 오거든.", "환율이 올라서 그만…"], "size": 54},
+    {"type": "bubble", "box": [530, 360, 1035, 590], "tail": [800, 775, 715], "lines": ["난 여권도", "*없는데?!"], "size": 68}]},
+  {"handle": false, "items": [
+    {"type": "text", "x": 540, "y": 100, "s": "똑같은 10달러짜리 원두", "size": 72, "weight": "Black", "color": "ink"},
+    {"type": "text", "x": 540, "y": 180, "s": "이해를 돕기 위한 예시예요", "size": 32, "weight": "Medium", "color": "soft"},
+    {"type": "pill", "x": 296, "y": 330, "w": 380, "s": "1달러 1,300원", "size": 44, "color": "white"},
+    {"type": "pill", "x": 785, "y": 330, "w": 380, "s": "1달러 1,500원", "size": 44, "color": "white"},
+    {"type": "text", "x": 221, "y": 845, "s": "13,000원", "size": 64, "weight": "Black", "color": "ink"},
+    {"type": "text", "x": 870, "y": 845, "s": "15,000원", "size": 64, "weight": "Black", "color": "red"},
+    {"type": "text", "x": 540, "y": 1296, "s": "원두는 그대로인데 2,000원을 더 내라고?!", "size": 48, "weight": "Black", "color": "ink"}]},
+  {"handle": true, "items": [
+    {"type": "caption", "s": "그때, 마트 선반에서…"},
+    {"type": "bubble", "box": [35, 200, 355, 400], "tail": [200, 225, 480], "lines": ["저도", "수입 밀이요!"], "size": 44},
+    {"type": "bubble", "box": [380, 200, 700, 400], "tail": [540, 550, 490], "lines": ["저는", "수입 사료!"], "size": 44},
+    {"type": "bubble", "box": [725, 150, 1045, 340], "tail": [880, 865, 410], "lines": ["저는", "수입 콩!"], "size": 44}]},
+  {"handle": true, "items": [
+    {"type": "text", "x": 460, "y": 210, "s": "월급은 원화인데", "size": 92, "weight": "Black", "color": "white"},
+    {"type": "text", "x": 460, "y": 345, "s": "물가는 달러야…", "size": 92, "weight": "Black", "color": "yellow"}]},
+  {"handle": true, "items": [
+    {"type": "text", "x": 546, "y": 215, "s": "크랑이의 환율 정리", "size": 42, "weight": "Bold", "color": "yellow"},
+    {"type": "text", "x": 546, "y": 325, "s": "환율이 오르면", "size": 66, "weight": "Black", "color": "white"},
+    {"type": "arrow", "x": 546, "y": 397},
+    {"type": "text", "x": 546, "y": 470, "s": "수입하는 값이 오르고", "size": 66, "weight": "Black", "color": "white"},
+    {"type": "arrow", "x": 546, "y": 542},
+    {"type": "text", "x": 546, "y": 615, "s": "시간이 지나 물가도 부담", "size": 66, "weight": "Black", "color": "white"},
+    {"type": "text", "x": 245, "y": 1010, "s": "가격에는 인건비,", "size": 34, "weight": "Medium", "color": "soft"},
+    {"type": "text", "x": 245, "y": 1060, "s": "임대료, 국제 시세도", "size": 34, "weight": "Medium", "color": "soft"},
+    {"type": "text", "x": 245, "y": 1110, "s": "영향을 줘요.", "size": 34, "weight": "Medium", "color": "soft"}]},
+  {"handle": false, "items": [
+    {"type": "bubble", "box": [45, 60, 665, 235], "tail": [330, 350, 330], "lines": ["이제 집에서 마셔야지!"], "size": 54},
+    {"type": "bubble", "box": [520, 330, 1040, 535], "tail": [860, 845, 640], "lines": ["저도 수입", "원두인데요…"], "size": 56},
+    {"type": "text", "x": 540, "y": 1165, "s": "요즘 뭐가 제일 비싸졌어요?", "size": 56, "weight": "Black", "color": "ink"},
+    {"type": "text", "x": 540, "y": 1218, "s": "댓글로 알려 주세요", "size": 32, "weight": "Bold", "color": "ink"}]}
+]}
